@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SalesFlow CRM — Enterprise Sales &amp; Customer Management</title>
+<meta name="description" content="SalesFlow CRM — a modern sales and customer management dashboard: leads, pipeline, deals, tasks, calendar and analytics.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%235B8CFF'/><text x='16' y='23' font-family='Inter,sans-serif' font-size='18' font-weight='700' fill='%230B1020' text-anchor='middle'>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="app" id="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <div class="sidebar__brand">
+      <div class="brand-mark" aria-hidden="true">S</div>
+      <div class="brand-text">
+        <span class="brand-name">SalesFlow CRM</span>
+        <span class="brand-plan">Enterprise</span>
+      </div>
+      <button class="icon-btn sidebar__close" id="sidebarClose" aria-label="Close navigation"></button>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar__foot">
+      <div class="ai-card" role="note">
+        <div class="ai-card__head"><span class="ai-dot"></span> AI Insight</div>
+        <p class="ai-card__body">Deals in <strong>Negotiation</strong> close at 78%. Follow up with XYZ Ltd. within 24 hours.</p>
+        <button class="btn btn--ghost btn--sm" data-goto="pipeline">Open pipeline</button>
+      </div>
+      <div class="user-chip">
+        <span class="avatar avatar--sm" data-initials="SJ">SJ</span>
+        <span class="user-chip__text">
+          <strong>Sarah Johnson</strong>
+          <small>Sales Manager</small>
+        </span>
+        <button class="icon-btn" id="userMenuBtn" aria-label="Account settings" data-goto="settings"></button>
+      </div>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn topbar__menu" id="menuBtn" aria-label="Open navigation" aria-controls="sidebar"></button>
+
+      <button class="searchbar" id="searchTrigger" aria-label="Search — opens command palette">
+        <span class="searchbar__icon" aria-hidden="true"></span>
+        <span class="searchbar__label">Search leads, customers, deals…</span>
+        <kbd class="kbd">Ctrl</kbd><kbd class="kbd">K</kbd>
+      </button>
+
+      <div class="topbar__actions">
+        <button class="btn btn--primary btn--sm topbar__cta" id="quickAdd">
+          <span class="i" data-icon="plus" aria-hidden="true"></span> New lead
+        </button>
+        <button class="icon-btn" id="themeBtn" aria-label="Switch to light theme"></button>
+        <button class="icon-btn icon-btn--badge" id="bellBtn" aria-label="Notifications" data-goto="notifications">
+          <span class="badge-dot" id="bellCount">3</span>
+        </button>
+        <button class="avatar" data-initials="SJ" aria-label="Sarah Johnson — account" data-goto="settings">SJ</button>
+      </div>
+    </header>
+
+    <main class="main" id="main" tabindex="-1">
+      <div id="view" class="view"></div>
+    </main>
+  </div>
+</div>
+
+<!-- ============ OVERLAYS ============ -->
+<div class="modal-root" id="modalRoot" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" id="modal"></div>
+</div>
+
+<div class="drawer-root" id="drawerRoot" hidden>
+  <div class="modal-backdrop" data-close-drawer></div>
+  <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" id="drawer"></aside>
+</div>
+
+<div class="palette-root" id="paletteRoot" hidden>
+  <div class="modal-backdrop" data-close-palette></div>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette__field">
+      <span class="i" data-icon="search" aria-hidden="true"></span>
+      <input type="text" id="paletteInput" placeholder="Jump to a page, lead, customer or deal…" autocomplete="off" aria-label="Search commands and records">
+      <kbd class="kbd">Esc</kbd>
+    </div>
+    <div class="palette__results" id="paletteResults" role="listbox" aria-label="Results"></div>
+    <div class="palette__foot">
+      <span><kbd class="kbd">↑</kbd><kbd class="kbd">↓</kbd> navigate</span>
+      <span><kbd class="kbd">↵</kbd> open</span>
+      <span><kbd class="kbd">Esc</kbd> close</span>
+    </div>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
